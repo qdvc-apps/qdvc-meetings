@@ -13,8 +13,9 @@ plain text ready to paste into an email.
 It follows the approach of the QDVC Nice Mail, Bibliotheca and GTD EML macOS
 apps: a Foundation-only core library with unit tests, a SwiftUI/AppKit
 front-end, no Xcode project file, and an ad-hoc-signed bundle built by
-`scripts/build-app.sh`. Unlike its siblings, it has no Python edition, so
-there are no parity fixtures; the file format in §8 is its own.
+`scripts/build-app.sh`. Its GNOME edition, in `gnome/` of the same
+repository, reads and writes the same workspace; its tests re-render the
+sample workspace this edition wrote and require the same bytes.
 
 ---
 
@@ -313,7 +314,7 @@ Action items
 ## 8. Workspace format
 
 The full reference, including the slug rules, is
-[FILE_FORMAT.md](FILE_FORMAT.md). In short:
+[FILE_FORMAT.md](../../docs/FILE_FORMAT.md). In short:
 
 ```
 (workspace root)/

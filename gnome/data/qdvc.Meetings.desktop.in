@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=QDVC Meetings
+GenericName=Meeting Notes
+Comment=Keep a record of your meetings, their people and places, and their notes, decisions and action items
+Exec=@BINDIR@/qdvc-meetings %U
+Icon=qdvc.Meetings
+Terminal=false
+Categories=Office;Calendar;
+Keywords=meeting;minutes;notes;agenda;action;decision;teams;zoom;
+StartupNotify=true
+StartupWMClass=qdvc-meetings

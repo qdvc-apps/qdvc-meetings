@@ -1,55 +1,28 @@
 #!/usr/bin/env bash
-# Build "QDVC Meetings.app" from the Swift package and ad-hoc sign it.
+# Build (and with --install, install) the edition of QDVC Meetings for this
+# computer: the SwiftUI app on macOS (macos/), the GTK 4 app elsewhere
+# (gnome/). Every option is passed on; see each edition's --help.
 #
-# No Apple Developer account is needed: ad-hoc signing ("Sign to Run
-# Locally") is enough for the app to run on the Mac that built it.
-#
-#   scripts/build-app.sh              # release build into build/
-#   scripts/build-app.sh --universal  # arm64 + x86_64 (needs full Xcode)
-#   scripts/build-app.sh --install    # also copy to ~/Applications
+#   scripts/build-app.sh --install          # this platform's edition
+#   scripts/build-app.sh --edition gnome …  # choose one explicitly (macos or gnome)
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-
-universal=0
-install=0
-for arg in "$@"; do
-    case "$arg" in
-        --universal) universal=1 ;;
-        --install) install=1 ;;
-        -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
-        *) echo "Unknown option: $arg" >&2; exit 2 ;;
+edition=""
+args=()
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --edition) edition="${2:-}"; shift 2 ;;
+        --edition=*) edition="${1#*=}"; shift ;;
+        -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) args+=("$1"); shift ;;
     esac
 done
-
-build_args=(-c release --product QDVCMeetings)
-if [[ $universal -eq 1 ]]; then
-    build_args+=(--arch arm64 --arch x86_64)
+if [[ -z "$edition" ]]; then
+    if [[ "$(uname -s)" == "Darwin" ]]; then edition=macos; else edition=gnome; fi
 fi
-
-echo "==> swift build ${build_args[*]}"
-swift build "${build_args[@]}"
-bin_dir="$(swift build "${build_args[@]}" --show-bin-path)"
-
-app="build/QDVC Meetings.app"
-echo "==> Assembling $app"
-rm -rf "$app"
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp "$bin_dir/QDVCMeetings" "$app/Contents/MacOS/QDVCMeetings"
-cp Resources/Info.plist "$app/Contents/Info.plist"
-printf 'APPL????' > "$app/Contents/PkgInfo"
-# App icon (regenerate with tools/make_icon.py; Info.plist names it AppIcon).
-cp Resources/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
-
-echo "==> Ad-hoc signing"
-codesign --force --sign - --timestamp=none "$app"
-codesign --verify --verbose=1 "$app"
-
-if [[ $install -eq 1 ]]; then
-    mkdir -p "$HOME/Applications"
-    rm -rf "$HOME/Applications/QDVC Meetings.app"
-    cp -R "$app" "$HOME/Applications/"
-    echo "==> Installed to ~/Applications/QDVC Meetings.app"
-fi
-
-echo "Done: $(pwd)/$app"
+case "$edition" in
+    macos|gnome) ;;
+    *) echo "Unknown edition: $edition (macos or gnome)" >&2; exit 2 ;;
+esac
+exec "$edition/scripts/build-app.sh" "${args[@]+"${args[@]}"}"

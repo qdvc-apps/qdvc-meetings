@@ -1,15 +1,16 @@
-# SwiftPM / Xcode
+# macOS edition: SwiftPM / Xcode
 .build/
 .swiftpm/
 *.xcodeproj/
 xcuserdata/
 DerivedData/
 
-# App bundle produced by scripts/build-app.sh
+# App bundle and staged builds (both editions' scripts/build-app.sh)
 build/
 
-# Python (tools/make_icon.py)
+# Python
 __pycache__/
+*.pyc
 
 # macOS
 .DS_Store

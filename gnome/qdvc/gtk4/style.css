@@ -1,0 +1,91 @@
+/* QDVC Meetings — the few styles libadwaita does not provide. Colours come
+   from Adwaita's named colours, so light, dark and high contrast all work. */
+
+.faint { opacity: .55; }
+.numeric { font-feature-settings: "tnum"; }
+
+/* Meeting list */
+.meeting-list { padding: 6px; }
+.meeting-list row { padding: 2px 4px; }
+.list-heading { padding: 0 10px 2px 10px; font-size: .9em; color: alpha(currentColor, .65); }
+.notes-badge {
+  border-radius: 99px; padding: 1px 8px; font-size: smaller; font-weight: 700;
+  background: alpha(@accent_bg_color, .16); color: @accent_color;
+}
+.meeting-list row:selected .notes-badge { background: alpha(@accent_bg_color, .28); }
+
+/* Meeting pane */
+.meeting-pane.drop-active { box-shadow: inset 0 0 0 3px alpha(@accent_bg_color, .8); }
+.drop-hint {
+  background: @accent_bg_color; color: @accent_fg_color; border-radius: 99px;
+  padding: 6px 14px; font-weight: 700;
+}
+.callout {
+  border-radius: 12px; padding: 10px 12px;
+  background: alpha(@accent_bg_color, .12); border: 1px solid alpha(@accent_bg_color, .30);
+}
+image.accent { color: @accent_color; }
+.description { padding: 0 2px; }
+button.small-pill { padding: 4px 16px; min-height: 0; }
+button.person-pill {
+  border-radius: 99px; padding: 2px 10px; min-height: 0;
+  background: alpha(currentColor, .08); font-weight: normal;
+}
+button.person-pill:hover { background: alpha(currentColor, .14); }
+.attachment-tile { border-radius: 10px; padding: 8px 4px; }
+.attachment-tile:hover { background: alpha(currentColor, .07); }
+picture.thumbnail { border-radius: 6px; }
+
+/* Notes */
+.notes-list row.note-row { padding: 0; }
+.note-text, .note-text text { background: none; }
+.drag-handle { opacity: .25; }
+.note-row:hover .drag-handle { opacity: .6; }
+.note-row.dragging { opacity: .35; }
+.note-row.drop-above, .add-note-row.drop-above { box-shadow: inset 0 3px 0 0 @accent_bg_color; }
+.note-row.drop-below { box-shadow: inset 0 -3px 0 0 @accent_bg_color; }
+menubutton.kind-button > button { min-width: 28px; min-height: 28px; padding: 0; }
+menubutton.kind-note > button { color: alpha(currentColor, .45); }
+menubutton.kind-action > button { color: @accent_color; }
+menubutton.kind-decision > button { color: @purple_3; }
+.add-note-row { color: alpha(currentColor, .6); }
+
+/* People entry */
+.people-entry.framed {
+  border-radius: 12px; padding: 6px 8px; min-height: 34px;
+  background: @card_bg_color; box-shadow: 0 0 0 1px alpha(currentColor, .08);
+}
+.people-entry text { min-height: 26px; }
+.token {
+  border-radius: 99px; padding: 1px 2px 1px 10px;
+  background: alpha(@accent_bg_color, .16);
+}
+.token.outsider { background: none; box-shadow: inset 0 0 0 1px alpha(currentColor, .35); border-radius: 6px; }
+button.token-remove { min-width: 20px; min-height: 20px; padding: 0; -gtk-icon-size: 12px; }
+.text-card text { background: none; }
+
+/* Month view */
+.month-view { padding: 0 6px 6px 6px; }
+.weekday-header { padding-top: 6px; }
+.month-grid { border-top: 1px solid alpha(currentColor, .12); }
+.day-cell {
+  border-right: 1px solid alpha(currentColor, .10); border-bottom: 1px solid alpha(currentColor, .10);
+  padding: 3px 4px;
+}
+.day-cell.weekend { background: alpha(currentColor, .025); }
+.day-cell.other-month { background: alpha(currentColor, .05); }
+.day-cell.other-month .day-number { opacity: .45; }
+.day-cell.drop-target { background: alpha(@accent_bg_color, .18); }
+.day-number { min-width: 24px; min-height: 24px; border-radius: 99px; font-size: .92em; }
+.day-number.today { background: @accent_bg_color; color: @accent_fg_color; font-weight: 700; }
+.chip {
+  border-radius: 6px; padding: 1px 5px; font-size: .86em; min-height: 18px;
+  background: alpha(@accent_bg_color, .14);
+}
+.chip:hover { background: alpha(@accent_bg_color, .24); }
+.chip.selected { background: @accent_bg_color; color: @accent_fg_color; }
+.chip-time { opacity: .7; }
+.chip-icon { opacity: .7; }
+.chip-notes { color: @accent_color; }
+.chip.selected .chip-notes { color: @accent_fg_color; }
+button.more-button { padding: 0 4px; min-height: 0; font-size: .86em; font-weight: 700; }

@@ -3,8 +3,10 @@
 A QDVC Meetings workspace is an ordinary folder of small YAML files. Nothing
 is kept in a database, so a workspace can be versioned with Git, synced with
 Syncthing or iCloud Drive, searched with `grep`, and edited by hand. This
-document is the reference for the format; `MeetingsCore` implements it and
-its tests check it.
+document is the reference for the format, shared by both editions in this
+repository: the macOS edition's `MeetingsCore` (`macos/`) and the GNOME
+edition's `qdvc` package (`gnome/`) implement it, and both test suites check
+it; the GNOME edition's also checks that it writes the same bytes.
 
 ---
 
@@ -133,7 +135,7 @@ notes:
   trimmed.
 - **A file that cannot be read** (not YAML, not a mapping, or no usable
   `date` or `time`) is left untouched and named in a banner above the
-  meetings, with Reveal in Finder.
+  meetings, with Reveal in Finder (Show in Files on GNOME).
 
 ### 3.1 Location kinds
 

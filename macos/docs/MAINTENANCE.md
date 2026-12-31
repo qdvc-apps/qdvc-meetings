@@ -4,11 +4,16 @@ This guide is for whoever maintains the app next. It explains how the code
 is laid out, which behaviour must be preserved, and how it is tested.
 
 The one rule that matters most: **the workspace is the contract.** The file
-names and YAML the app writes are documented in [FILE_FORMAT.md](FILE_FORMAT.md)
-and checked by the unit tests. Any change to a file name or to the bytes of a
-meeting file is a format change: update FILE_FORMAT.md and the tests with it.
+names and YAML the app writes are documented in [FILE_FORMAT.md](../../docs/FILE_FORMAT.md)
+and checked by the unit tests, here and in the GNOME edition (`gnome/` of
+this repository), which shares the format. Any change to a file name or to
+the bytes of a meeting file is a format change: update FILE_FORMAT.md and
+both editions' code and tests with it.
 
 ## 1. Layout
+
+This edition lives in `macos/` of the monorepo; paths below are relative to
+it. The sample workspace and FILE_FORMAT.md are at the repository root.
 
 ```
 Package.swift                 SwiftPM manifest (no Xcode project)
@@ -18,8 +23,8 @@ Tests/MeetingsCoreTests/      unit tests
 tools/make_icon.py            regenerates Resources/AppIcon.{svg,icns}
 scripts/build-app.sh          builds and ad-hoc signs "QDVC Meetings.app"
 Resources/Info.plist          bundle id org.qdvc.meetings.mac
-sample-workspace/             nine meetings (one with two attachments) and platform instructions
-docs/                         DESIGN, FILE_FORMAT, this guide
+../sample-workspace/          nine meetings (one with two attachments) and platform instructions (shared)
+docs/                         DESIGN, this guide (FILE_FORMAT is ../docs/)
 ```
 
 `MeetingsCore` has no AppKit or SwiftUI imports and builds on Linux; the app
@@ -145,7 +150,7 @@ later; lower the manifest's tools version and platform if your toolchain is
 older than 5.10), which is how they were first run. The SwiftUI app needs
 macOS 14 and Xcode 16.
 
-To regenerate `sample-workspace/`, write meetings with `Workspace.save` from
+To regenerate `../sample-workspace/`, write meetings with `Workspace.save` from
 a scratch executable; that keeps its files exactly as the app writes them.
 
 ## 6. Roadmap
